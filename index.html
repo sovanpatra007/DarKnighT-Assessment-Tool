@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Income Assessment Calculator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#0f172a,#1e293b,#2563eb);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:1200px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:20px;
+    padding:30px;
+    color:white;
+    box-shadow:0 20px 50px rgba(0,0,0,.35);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:25px;
+    font-size:32px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:18px;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+    border-radius:15px;
+    padding:15px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-size:14px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:rgba(255,255,255,0.1);
+    color:white;
+    font-size:16px;
+    outline:none;
+}
+
+input::placeholder{
+    color:#cbd5e1;
+}
+
+button{
+    width:100%;
+    margin-top:25px;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(90deg,#06b6d4,#2563eb);
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+}
+
+.results{
+    margin-top:30px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+}
+
+.result-card{
+    background:rgba(255,255,255,0.08);
+    border-radius:15px;
+    padding:18px;
+    text-align:center;
+}
+
+.result-card h3{
+    font-size:14px;
+    color:#cbd5e1;
+    margin-bottom:8px;
+}
+
+.result-card p{
+    font-size:22px;
+    font-weight:bold;
+    color:#22c55e;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>💰 Income Assessment Calculator</h1>
+
+<div class="grid">
+
+<div class="card">
+<label>Daily Sales (A)</label>
+<input type="number" id="dailySales" placeholder="Enter Daily Sales">
+</div>
+
+<div class="card">
+<label>Margin % (C)</label>
+<input type="number" id="margin" placeholder="Enter Margin %">
+</div>
+
+<div class="card">
+<label>Shop Rent</label>
+<input type="number" id="rent" placeholder="Enter Shop Rent">
+</div>
+
+<div class="card">
+<label>Employee Salary</label>
+<input type="number" id="salary" placeholder="Enter Employee Salary">
+</div>
+
+<div class="card">
+<label>Other Business Expenses</label>
+<input type="number" id="other" placeholder="Enter Other Expenses">
+</div>
+
+<div class="card">
+<label>Existing EMI (H)</label>
+<input type="number" id="emi" placeholder="Enter Existing EMI">
+</div>
+
+</div>
+
+<button onclick="calculate()">Calculate</button>
+
+<div class="results" id="results"></div>
+
+</div>
+
+<script>
+
+function money(value){
+    return "₹" + Number(value).toLocaleString('en-IN',{
+        minimumFractionDigits:2,
+        maximumFractionDigits:2
+    });
+}
+
+function calculate(){
+
+let A = parseFloat(document.getElementById("dailySales").value) || 0;
+let C = parseFloat(document.getElementById("margin").value) || 0;
+
+let rent = parseFloat(document.getElementById("rent").value) || 0;
+let salary = parseFloat(document.getElementById("salary").value) || 0;
+let other = parseFloat(document.getElementById("other").value) || 0;
+
+let H = parseFloat(document.getElementById("emi").value) || 0;
+
+let B = A * 30;
+let D = B * (C / 100);
+
+let E = rent + salary + other;
+
+let F = D - E;
+
+let G = F * 0.50;
+
+let I = G - H;
+
+let J = I / 4;
+
+let K = J * 50;
+let L = J * 75;
+let M = J * 104;
+
+document.getElementById("results").innerHTML = `
+
+<div class="result-card">
+<h3>Monthly Sales (B)</h3>
+<p>${money(B)}</p>
+</div>
+
+<div class="result-card">
+<h3>Gross Monthly Profit (D)</h3>
+<p>${money(D)}</p>
+</div>
+
+<div class="result-card">
+<h3>Total Expenses (E)</h3>
+<p>${money(E)}</p>
+</div>
+
+<div class="result-card">
+<h3>Total Monthly Profit (F)</h3>
+<p>${money(F)}</p>
+</div>
+
+<div class="result-card">
+<h3>Maximum Serviceable EMI (G)</h3>
+<p>${money(G)}</p>
+</div>
+
+<div class="result-card">
+<h3>Proposed EMI (I)</h3>
+<p>${money(I)}</p>
+</div>
+
+<div class="result-card">
+<h3>Maximum EWI (J)</h3>
+<p>${money(J)}</p>
+</div>
+
+<div class="result-card">
+<h3>Ticket Size (50 Weeks)</h3>
+<p>${money(K)}</p>
+</div>
+
+<div class="result-card">
+<h3>Ticket Size (75 Weeks)</h3>
+<p>${money(L)}</p>
+</div>
+
+<div class="result-card">
+<h3>Ticket Size (104 Weeks)</h3>
+<p>${money(M)}</p>
+</div>
+
+`;
+
+}
+
+</script>
+
+</body>
+</html>
